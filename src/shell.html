@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>Dessendre Canvas</title>
+  <style>
+{{{ CSS }}}
+  </style>
+</head>
+<body>
+  <main id="menu" aria-labelledby="canvas-cover-title">
+    <div class="cover-frame">
+      <header class="cover-header">
+        <span class="canvas-brand"><span class="canvas-mark" aria-hidden="true"></span>Dessendre Canvas</span>
+        <span class="canvas-label">Spatial presentation</span>
+      </header>
+      <div class="cover-copy">
+        <p class="canvas-label" id="canvas-cover-count"></p>
+        <h1 id="canvas-cover-title"></h1>
+        <p id="canvas-cover-subtitle"></p>
+        <div id="gameControls" hidden>
+          <button id="enterBtn" type="button" class="canvas-button canvas-primary" aria-label="Start presentation">Start presentation <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="bootError" class="canvas-error" role="alert" hidden></p>
+        <noscript><p class="canvas-error">This presentation needs JavaScript and WebGL2.</p></noscript>
+      </div>
+      <div class="cover-figure" aria-hidden="true">
+        <svg viewBox="0 0 240 240" fill="none" focusable="false">
+          <path d="M24 24h36m-36 0v36m192-36h-36m36 0v36M24 216h36m-36 0v-36m192 36h-36m36 0v-36" stroke="currentColor"/>
+          <path d="M120 40v160M40 120h160" stroke="currentColor" opacity=".45" stroke-dasharray="2 5"/>
+          <circle cx="120" cy="120" r="70" stroke="currentColor" opacity=".45" stroke-dasharray="2 5"/>
+          <path d="m120 54 63 36v68l-63 37-63-37V90l63-36Z" fill="#242237" stroke="#cbc2fd" stroke-width="1.5"/>
+          <path d="m57 90 63 37 63-37m-63 37v68" stroke="#cbc2fd" stroke-width="1.5"/>
+          <path d="m120 82 38 22v41l-38 22-38-22v-41l38-22Z" stroke="#a796fb" stroke-dasharray="3 4"/>
+          <circle cx="120" cy="127" r="4" fill="#e0d8ff"/>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <div id="canvas-presentation" role="main" aria-labelledby="canvas-deck-title" inert>
+    <header class="canvas-header">
+      <span class="canvas-brand"><span class="canvas-mark" aria-hidden="true"></span>Dessendre Canvas</span>
+      <span id="canvas-deck-title"></span>
+      <button id="canvas-fullscreen" type="button" class="canvas-button" aria-label="Fullscreen" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg>
+        <span>Fullscreen</span>
+      </button>
+    </header>
+
+    <div class="canvas-workspace">
+      <figure class="canvas-stage" aria-label="3D exhibit">
+        <div class="canvas-viewport">
+          <canvas id="canvas" role="img" aria-label="3D exhibit" aria-describedby="canvas-stage-hint">This device cannot display the 3D exhibit.</canvas>
+        </div>
+        <figcaption id="canvas-stage-hint">3D exhibit</figcaption>
+      </figure>
+      <section class="canvas-notes" aria-labelledby="canvas-slide-title">
+        <p class="canvas-label" id="canvas-slide-eyebrow"></p>
+        <h1 id="canvas-slide-title" tabindex="-1"></h1>
+        <div id="canvas-slide-body"></div>
+        <section id="canvas-inspector" aria-labelledby="canvas-inspector-title" hidden>
+          <h2 id="canvas-inspector-title" class="canvas-label">Exhibit components</h2>
+          <ul id="canvas-component-list"></ul>
+          <div id="canvas-component-detail" role="status" aria-atomic="true"></div>
+        </section>
+      </section>
+    </div>
+
+    <nav class="canvas-rail" aria-label="Slide navigation">
+      <button id="canvas-prev" type="button" class="canvas-button" aria-label="Previous slide" aria-keyshortcuts="ArrowLeft" aria-disabled="true">
+        <span aria-hidden="true">←</span> Previous
+      </button>
+      <div class="canvas-progress">
+        <p><span class="canvas-label">Slide</span> <span id="canvas-slide-number"></span></p>
+        <div class="canvas-progress-track" aria-hidden="true"><div id="canvas-progress-fill"></div></div>
+      </div>
+      <button id="canvas-next" type="button" class="canvas-button canvas-primary" aria-label="Next slide" aria-keyshortcuts="ArrowRight Space" aria-disabled="true">
+        Next <span aria-hidden="true">→</span>
+      </button>
+    </nav>
+    <p id="canvas-slide-announcement" class="canvas-sr" role="status" aria-atomic="true"></p>
+    <p id="canvas-fullscreen-status" class="canvas-error" role="status"></p>
+  </div>
+
+  <div id="hud" hidden></div>
+  <div id="boot" role="status" hidden>
+    <div class="boot-card">
+      <span class="canvas-brand"><span class="canvas-mark" aria-hidden="true"></span>Dessendre Canvas</span>
+      <p id="bootSub">Loading the 3D exhibit…</p>
+      <div id="bootBar" aria-hidden="true"><div id="bootFill"></div></div>
+    </div>
+  </div>
+
+{{{ CONFIG }}}
+<script>
+  // Register before Dessendre's visit shortcuts so Canvas owns presentation input.
+  window.addEventListener('keydown', event => window.DessendreCanvas?.handleKey(event), true);
+</script>
+{{{ JS }}}
+{{{ SCRIPT }}}
+</body>
+</html>

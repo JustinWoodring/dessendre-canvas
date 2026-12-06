@@ -1,0 +1,191 @@
+{
+  "title": "Why Dessendre Canvas?",
+  "subtitle": "A sensor module and a practical test for when 3D helps",
+  "parts": [
+    {
+      "id": "chassis",
+      "label": "Chassis",
+      "detail": "The chassis supports the module. It stays put when the boards separate, so you can see where they fit when assembled.",
+      "color": "#465568",
+      "shape": "box",
+      "size": [1.88, 0.20, 1.40],
+      "at": [-0.85, 0.10, 0.00]
+    },
+    {
+      "id": "backplane",
+      "label": "Rear spine",
+      "detail": "The rear spine holds the boards in alignment. It stays on the chassis in the exploded view.",
+      "color": "#66758C",
+      "shape": "box",
+      "size": [1.22, 0.64, 0.19],
+      "at": [-0.85, 0.52, -0.585]
+    },
+    {
+      "id": "link-board",
+      "label": "Link board",
+      "detail": "The gold bottom board passes the controller’s alert to the output connector.",
+      "color": "#D89640",
+      "shape": "box",
+      "size": [1.65, 0.16, 1.14],
+      "at": [-0.85, 0.30, 0.00]
+    },
+    {
+      "id": "output-connector",
+      "label": "Output connector",
+      "detail": "A cable would carry the alert from this socket to the receiver. The model leaves out the cable so you can see the two endpoints.",
+      "color": "#FFE0AE",
+      "shape": "box",
+      "size": [0.52, 0.08, 0.28],
+      "at": [-0.85, 0.42, 0.55]
+    },
+    {
+      "id": "logic-board",
+      "label": "Logic board",
+      "detail": "The teal middle board carries the controller between the sensing and output layers.",
+      "color": "#3EAA97",
+      "shape": "box",
+      "size": [1.65, 0.16, 1.14],
+      "at": [-0.85, 0.56, 0.00]
+    },
+    {
+      "id": "controller",
+      "label": "Controller",
+      "detail": "The controller compares the temperature reading with a set limit and flags an alert if the reading exceeds it.",
+      "color": "#BCE8CD",
+      "shape": "box",
+      "size": [0.41, 0.10, 0.37],
+      "at": [-0.57, 0.69, 0.22]
+    },
+    {
+      "id": "sensor-board",
+      "label": "Sensor board",
+      "detail": "The blue top board carries the temperature sensor on its exposed face.",
+      "color": "#587ED7",
+      "shape": "box",
+      "size": [1.65, 0.16, 1.14],
+      "at": [-0.85, 0.82, 0.00]
+    },
+    {
+      "id": "sensor",
+      "label": "Temperature sensor",
+      "detail": "The sensor measures temperature and sends a reading to the controller. It does not decide when to raise an alert.",
+      "color": "#C9E0FF",
+      "shape": "cylinder",
+      "size": [0.34, 0.15, 0.34],
+      "at": [-1.12, 0.975, 0.19]
+    },
+    {
+      "id": "bench",
+      "label": "Receiver bench",
+      "detail": "The bench marks a separate station. The person who sees the alert does not have to stand beside the sensor.",
+      "color": "#536375",
+      "shape": "box",
+      "size": [1.52, 0.20, 1.22],
+      "at": [2.12, 0.10, 0.00]
+    },
+    {
+      "id": "receiver",
+      "label": "Receiver",
+      "detail": "The receiver turns the incoming alert into something a person can see. It does not make another temperature measurement.",
+      "color": "#A6B9CF",
+      "shape": "box",
+      "size": [0.91, 0.38, 0.65],
+      "at": [2.12, 0.39, 0.00]
+    },
+    {
+      "id": "indicator",
+      "label": "Alert lamp",
+      "detail": "The lamp stands in for the visible alert. It is shown in one state; this deck does not simulate a live signal.",
+      "color": "#E0D46B",
+      "shape": "cylinder",
+      "size": [0.25, 0.13, 0.25],
+      "at": [2.32, 0.645, 0.11]
+    }
+  ],
+  "slides": [
+    {
+      "id": "assembled",
+      "eyebrow": "The example",
+      "title": "Start with the assembled module",
+      "body": [
+        "This module measures temperature and can raise an alert. A photo would show its outline and stacked boards. To explain how it works, we need to see what sits between them."
+      ],
+      "components": ["chassis", "sensor"],
+      "camera": {"eye": [0.10, 1.73, 3.20], "look": [-0.85, 0.59, 0.00]}
+    },
+    {
+      "id": "look-around",
+      "eyebrow": "Viewpoint",
+      "title": "Look along the board edges",
+      "body": [
+        "From lower down, you can read the three layers: blue senses, teal decides, and gold sends. Inspect a board to see its job. The hardware between the boards is still mostly hidden."
+      ],
+      "components": ["sensor-board", "logic-board", "link-board"],
+      "camera": {"eye": [1.54, 1.10, 2.68], "look": [-0.85, 0.49, 0.00]},
+      "travel": {"seconds": 1.15, "via": [[0.76, 1.62, 3.15], [1.38, 1.22, 2.97]]}
+    },
+    {
+      "id": "explode",
+      "eyebrow": "Assembly",
+      "title": "Open the stack",
+      "body": [
+        "The upper boards rise with the parts they carry. Now you can see the sensor, controller, and output connector without losing track of where they fit."
+      ],
+      "components": ["sensor", "controller", "output-connector", "backplane"],
+      "camera": {"eye": [0.03, 2.02, 3.82], "look": [-0.82, 1.03, 0.00]},
+      "travel": {"seconds": 1.50, "via": [[1.51, 1.34, 3.02], [0.78, 1.90, 3.69]]},
+      "offsets": {
+        "logic-board": [0.00, 0.60, 0.00],
+        "controller": [0.00, 0.60, 0.00],
+        "sensor-board": [0.00, 1.00, 0.00],
+        "sensor": [0.00, 1.00, 0.00]
+      }
+    },
+    {
+      "id": "trace-signal",
+      "eyebrow": "Process",
+      "title": "Follow the signal",
+      "body": [
+        "Read the stack from top to bottom. The sensor measures, the controller checks the reading against a limit, and the link board sends an alert to the receiver at the next bench."
+      ],
+      "components": ["sensor", "controller", "output-connector", "receiver"],
+      "camera": {"eye": [0.44, 2.08, 5.75], "look": [0.46, 0.94, 0.00]},
+      "travel": {"seconds": 1.40, "via": [[0.06, 2.16, 4.61], [0.35, 2.12, 5.39]]},
+      "offsets": {
+        "logic-board": [0.00, 0.60, 0.00],
+        "controller": [0.00, 0.60, 0.00],
+        "sensor-board": [0.00, 1.00, 0.00],
+        "sensor": [0.00, 1.00, 0.00]
+      }
+    },
+    {
+      "id": "check-output",
+      "eyebrow": "Handoff",
+      "title": "Check the far end",
+      "body": [
+        "The lamp shows where a person would see the alert. This walkthrough explains where the signal goes, not how fast it arrives. A timing chart would answer that question better."
+      ],
+      "components": ["receiver", "indicator"],
+      "camera": {"eye": [1.28, 1.29, 2.43], "look": [2.16, 0.44, 0.02]},
+      "travel": {"seconds": 1.55, "via": [[1.21, 1.98, 5.62], [1.45, 1.54, 3.79]]},
+      "offsets": {
+        "logic-board": [0.00, 0.60, 0.00],
+        "controller": [0.00, 0.60, 0.00],
+        "sensor-board": [0.00, 1.00, 0.00],
+        "sensor": [0.00, 1.00, 0.00]
+      }
+    },
+    {
+      "id": "choose-medium",
+      "eyebrow": "Trade-off",
+      "title": "Use the medium that fits",
+      "body": [
+        "Use Canvas when people need to inspect how parts fit, see what changes between steps, or follow a process through a space.",
+        "Keep PowerPoint for text-heavy briefings, stories that only need a fixed sequence, or a deck others need to open and edit in familiar software. If one diagram answers the question, use it."
+      ],
+      "components": ["chassis", "bench"],
+      "camera": {"eye": [0.50, 2.24, 5.91], "look": [0.48, 0.55, 0.00]},
+      "travel": {"seconds": 1.70, "via": [[1.37, 1.78, 5.76], [0.88, 2.14, 6.40]]}
+    }
+  ]
+}
