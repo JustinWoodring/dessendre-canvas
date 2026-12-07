@@ -1,191 +1,131 @@
 {
-  "title": "Why Dessendre Canvas?",
-  "subtitle": "A sensor module and a practical test for when 3D helps",
+  "title": "Vane T1",
+  "subtitle": "A modular heat pump that gives industrial waste heat a second shift.",
+  "notes": "left",
   "parts": [
-    {
-      "id": "chassis",
-      "label": "Chassis",
-      "detail": "The chassis supports the module. It stays put when the boards separate, so you can see where they fit when assembled.",
-      "color": "#465568",
-      "shape": "box",
-      "size": [1.88, 0.20, 1.40],
-      "at": [-0.85, 0.10, 0.00]
-    },
-    {
-      "id": "backplane",
-      "label": "Rear spine",
-      "detail": "The rear spine holds the boards in alignment. It stays on the chassis in the exploded view.",
-      "color": "#66758C",
-      "shape": "box",
-      "size": [1.22, 0.64, 0.19],
-      "at": [-0.85, 0.52, -0.585]
-    },
-    {
-      "id": "link-board",
-      "label": "Link board",
-      "detail": "The gold bottom board passes the controller’s alert to the output connector.",
-      "color": "#D89640",
-      "shape": "box",
-      "size": [1.65, 0.16, 1.14],
-      "at": [-0.85, 0.30, 0.00]
-    },
-    {
-      "id": "output-connector",
-      "label": "Output connector",
-      "detail": "A cable would carry the alert from this socket to the receiver. The model leaves out the cable so you can see the two endpoints.",
-      "color": "#FFE0AE",
-      "shape": "box",
-      "size": [0.52, 0.08, 0.28],
-      "at": [-0.85, 0.42, 0.55]
-    },
-    {
-      "id": "logic-board",
-      "label": "Logic board",
-      "detail": "The teal middle board carries the controller between the sensing and output layers.",
-      "color": "#3EAA97",
-      "shape": "box",
-      "size": [1.65, 0.16, 1.14],
-      "at": [-0.85, 0.56, 0.00]
-    },
-    {
-      "id": "controller",
-      "label": "Controller",
-      "detail": "The controller compares the temperature reading with a set limit and flags an alert if the reading exceeds it.",
-      "color": "#BCE8CD",
-      "shape": "box",
-      "size": [0.41, 0.10, 0.37],
-      "at": [-0.57, 0.69, 0.22]
-    },
-    {
-      "id": "sensor-board",
-      "label": "Sensor board",
-      "detail": "The blue top board carries the temperature sensor on its exposed face.",
-      "color": "#587ED7",
-      "shape": "box",
-      "size": [1.65, 0.16, 1.14],
-      "at": [-0.85, 0.82, 0.00]
-    },
-    {
-      "id": "sensor",
-      "label": "Temperature sensor",
-      "detail": "The sensor measures temperature and sends a reading to the controller. It does not decide when to raise an alert.",
-      "color": "#C9E0FF",
-      "shape": "cylinder",
-      "size": [0.34, 0.15, 0.34],
-      "at": [-1.12, 0.975, 0.19]
-    },
-    {
-      "id": "bench",
-      "label": "Receiver bench",
-      "detail": "The bench marks a separate station. The person who sees the alert does not have to stand beside the sensor.",
-      "color": "#536375",
-      "shape": "box",
-      "size": [1.52, 0.20, 1.22],
-      "at": [2.12, 0.10, 0.00]
-    },
-    {
-      "id": "receiver",
-      "label": "Receiver",
-      "detail": "The receiver turns the incoming alert into something a person can see. It does not make another temperature measurement.",
-      "color": "#A6B9CF",
-      "shape": "box",
-      "size": [0.91, 0.38, 0.65],
-      "at": [2.12, 0.39, 0.00]
-    },
-    {
-      "id": "indicator",
-      "label": "Alert lamp",
-      "detail": "The lamp stands in for the visible alert. It is shown in one state; this deck does not simulate a live signal.",
-      "color": "#E0D46B",
-      "shape": "cylinder",
-      "size": [0.25, 0.13, 0.25],
-      "at": [2.32, 0.645, 0.11]
-    }
+    {"id":"stage-edge","shape":"box","at":[0,0.053,0],"size":[4.92,0.106,2.66],"color":"#203137"},
+    {"id":"stage-top","shape":"box","at":[0,0.175,0],"size":[4.84,0.138,2.58],"color":"#526861"},
+    {"id":"stage-inlay","shape":"box","at":[0,0.177,1.291],"size":[1.08,0.027,0.025],"color":"#CA9867"},
+    {"id":"chassis","shape":"gltf","model":"assets/vane/t1-chassis.glb","at":[0,1.485,0],"size":[3.20,2.48,1.44],"label":"Heat exchangers","detail":"Two isolated water loops transfer heat through the refrigerant circuit. Plant wastewater never mixes with the hot-water supply."},
+    {"id":"impeller","shape":"gltf","model":"assets/vane/t1-impeller.glb","at":[0.57,1.455,0.545],"size":[1.32,1.32,0.42],"label":"Impeller cartridge","detail":"The variable-speed compressor raises refrigerant pressure and temperature. The motor and impeller pull forward as a single service cartridge."},
+    {"id":"guard","shape":"gltf","model":"assets/vane/t1-guard.glb","at":[0.57,1.455,0.725],"size":[1.664,1.664,0.18],"label":"Instrumented cover","detail":"The front service cover carries pressure and vibration pickups. The exhibit shows the opening as a cutaway; a working unit is sealed."},
+
+    {"id":"energy-stage","shape":"box","at":[9.95,0.125,0],"size":[4.2,0.25,1.58],"color":"#26363A"},
+    {"id":"energy-inlay","shape":"box","at":[9.95,0.130,0.795],"size":[3.88,0.026,0.025],"color":"#859E90"},
+    {"id":"recovered-bar","shape":"box","at":[8.63,0.8125,0.10],"size":[0.73,1.125,0.85],"color":"#54B5A8"},
+    {"id":"electric-bar","shape":"box","at":[9.95,0.5625,0.10],"size":[0.73,0.625,0.85],"color":"#879E9D"},
+    {"id":"thermal-bar","shape":"box","at":[11.27,1.125,0.10],"size":[0.73,1.75,0.85],"color":"#E59A5C"},
+
+    {"id":"pilot-stage","shape":"box","at":[18.45,0.12,-10.2],"size":[4.4,0.24,1.7],"color":"#294043"},
+    {"id":"cool-vat","shape":"cylinder","at":[16.94,0.86,-10.19],"size":[0.85,1.24,0.85],"color":"#589B90"},
+    {"id":"cool-cap","shape":"sphere","at":[16.94,1.48,-10.19],"size":[0.85,0.35,0.85],"color":"#7DB1A1"},
+    {"id":"cool-rim","shape":"cylinder","at":[16.94,1.37,-10.19],"size":[0.89,0.077,0.89],"color":"#A8C8AC"},
+    {"id":"cool-pipe","shape":"box","at":[17.61,0.54,-10.19],"size":[0.66,0.113,0.113],"color":"#6EC5B3"},
+    {"id":"pilot-loop","shape":"box","at":[18.45,0.73,-10.19],"size":[1.05,0.98,0.94],"color":"#8D9F92"},
+    {"id":"pilot-loop-face","shape":"box","at":[18.45,0.76,-9.69],"size":[0.81,0.59,0.06],"color":"#192C32"},
+    {"id":"meter","shape":"box","at":[18.45,1.39,-10.19],"size":[0.59,0.33,0.52],"color":"#B0BCA5"},
+    {"id":"hot-pipe","shape":"box","at":[19.28,0.54,-10.19],"size":[0.66,0.113,0.113],"color":"#E59A5C"},
+    {"id":"hot-vat","shape":"cylinder","at":[19.96,1.03,-10.19],"size":[0.85,1.58,0.85],"color":"#C38C62"},
+    {"id":"hot-cap","shape":"sphere","at":[19.96,1.82,-10.19],"size":[0.85,0.35,0.85],"color":"#E5AB70"},
+    {"id":"hot-rim","shape":"cylinder","at":[19.96,1.72,-10.19],"size":[0.89,0.077,0.89],"color":"#F2C58B"}
   ],
   "slides": [
     {
-      "id": "assembled",
-      "eyebrow": "The example",
-      "title": "Start with the assembled module",
-      "body": [
-        "This module measures temperature and can raise an alert. A photo would show its outline and stacked boards. To explain how it works, we need to see what sits between them."
-      ],
-      "components": ["chassis", "sensor"],
-      "camera": {"eye": [0.10, 1.73, 3.20], "look": [-0.85, 0.59, 0.00]}
+      "id":"second-shift",
+      "eyebrow":"01 / The proposition",
+      "title":"Give waste heat a second shift.",
+      "body":["Factories pay to cool water they no longer need, then burn fuel to heat the next batch. Vane T1 captures heat from the first loop and sends it back to the second.","The first unit targets 350 kW of process heat at a 90 °C supply temperature."],
+      "camera":{"eye":[2.6,2.82,5.8],"look":[-1.58,1.42,0]},
+      "light":{"at":[-1.7,4.1,3.2],"color":"#FFD4AB","intensity":7.0},
+      "panels":[
+        {"id":"badge","text":"VANE","style":"heading","color":"#E9E9D6","at":[-0.91,1.64,0.713]},
+        {"id":"model-key","text":"T1  /  HEAT RECOVERY","style":"caption","color":"#94C3B6","at":[-0.91,1.48,0.713]},
+        {"id":"floor-label","text":"FIG. 01   /   VANE T1","style":"label","color":"#F8BF88","at":[0.62,0.16,1.326]}
+      ]
     },
     {
-      "id": "look-around",
-      "eyebrow": "Viewpoint",
-      "title": "Look along the board edges",
-      "body": [
-        "From lower down, you can read the three layers: blue senses, teal decides, and gold sends. Inspect a board to see its job. The hardware between the boards is still mostly hidden."
-      ],
-      "components": ["sensor-board", "logic-board", "link-board"],
-      "camera": {"eye": [1.54, 1.10, 2.68], "look": [-0.85, 0.49, 0.00]},
-      "travel": {"seconds": 1.15, "via": [[0.76, 1.62, 3.15], [1.38, 1.22, 2.97]]}
+      "id":"heat-path",
+      "eyebrow":"02 / Operating cycle",
+      "title":"Follow the heat.",
+      "body":["A heat exchanger pulls energy from 42 °C wastewater. The spinning impeller compresses the refrigerant, raising its temperature so a second exchanger can heat clean water to 90 °C.","The teal port takes in the waste stream. The amber port sends hot water back to the plant."],
+      "notes":"right",
+      "camera":{"eye":[3.65,2.75,4.65],"look":[1.48,1.52,0]},
+      "travel":{"seconds":1.8,"via":[[3.65,3.3,5.95]]},
+      "light":{"at":[1.95,3.05,1.87],"color":"#FFAA70","intensity":5.8},
+      "panels":[
+        {"id":"badge","text":"VANE","style":"heading","color":"#E9E9D6","at":[-0.91,1.64,0.713]},
+        {"id":"model-key","text":"T1  /  HEAT RECOVERY","style":"caption","color":"#94C3B6","at":[-0.91,1.48,0.713]},
+        {"id":"cool-port","text":"42 °C  /  IN","style":"label","color":"#A9E7D9","at":[-0.99,3.07,-0.16],"face":"camera"},
+        {"id":"hot-port","text":"90 °C  /  OUT","style":"label","color":"#FFD2A0","at":[1.03,3.07,-0.16],"face":"camera"}
+      ]
     },
     {
-      "id": "explode",
-      "eyebrow": "Assembly",
-      "title": "Open the stack",
-      "body": [
-        "The upper boards rise with the parts they carry. Now you can see the sensor, controller, and output connector without losing track of where they fit."
-      ],
-      "components": ["sensor", "controller", "output-connector", "backplane"],
-      "camera": {"eye": [0.03, 2.02, 3.82], "look": [-0.82, 1.03, 0.00]},
-      "travel": {"seconds": 1.50, "via": [[1.51, 1.34, 3.02], [0.78, 1.90, 3.69]]},
-      "offsets": {
-        "logic-board": [0.00, 0.60, 0.00],
-        "controller": [0.00, 0.60, 0.00],
-        "sensor-board": [0.00, 1.00, 0.00],
-        "sensor": [0.00, 1.00, 0.00]
-      }
+      "id":"service-cutaway",
+      "eyebrow":"03 / Service architecture",
+      "title":"Pull the compressor, not the plumbing.",
+      "body":["The cover and compressor cartridge pull out through the front. The heat exchangers and plant pipe connections stay on the skid.","Select each piece to see its job."],
+      "camera":{"eye":[-3.95,3.35,7.12],"look":[-1.41,1.87,0.29]},
+      "travel":{"seconds":2.2,"via":[[1.4,3.8,8.3]]},
+      "light":{"at":[1.44,3.34,3.44],"color":"#AFEDE2","intensity":5.9},
+      "components":["chassis","impeller","guard"],
+      "offsets":{"impeller":[0.65,0.405,1.055],"guard":[1.13,0.445,1.965]},
+      "panels":[
+        {"id":"badge","text":"VANE","style":"heading","color":"#E9E9D6","at":[-0.91,1.64,0.713]},
+        {"id":"model-key","text":"T1  /  HEAT RECOVERY","style":"caption","color":"#94C3B6","at":[-0.91,1.48,0.713]},
+        {"id":"exchangers-key","text":"01   EXCHANGERS","style":"label","color":"#C9E2D3","at":[-0.69,3.05,0.07],"face":"camera"},
+        {"id":"impeller-key","text":"02   IMPELLER","style":"label","color":"#FFD2A0","at":[1.19,2.77,1.6],"face":"camera"},
+        {"id":"cover-key","text":"03   COVER","style":"label","color":"#C9E2D3","at":[1.74,2.98,2.69],"face":"camera"}
+      ]
     },
     {
-      "id": "trace-signal",
-      "eyebrow": "Process",
-      "title": "Follow the signal",
-      "body": [
-        "Read the stack from top to bottom. The sensor measures, the controller checks the reading against a limit, and the link board sends an alert to the receiver at the next bench."
-      ],
-      "components": ["sensor", "controller", "output-connector", "receiver"],
-      "camera": {"eye": [0.44, 2.08, 5.75], "look": [0.46, 0.94, 0.00]},
-      "travel": {"seconds": 1.40, "via": [[0.06, 2.16, 4.61], [0.35, 2.12, 5.39]]},
-      "offsets": {
-        "logic-board": [0.00, 0.60, 0.00],
-        "controller": [0.00, 0.60, 0.00],
-        "sensor-board": [0.00, 1.00, 0.00],
-        "sensor": [0.00, 1.00, 0.00]
-      }
+      "id":"energy-balance",
+      "eyebrow":"04 / Design-point economics",
+      "title":"2.8 units of heat per unit of electricity.",
+      "body":["At the design point, T1 combines 225 kW of recovered heat with 125 kW of electricity to deliver 350 kW of process heat.","At $120/MWh for electricity and $70/MWh for gas, that’s about $43/MWh of delivered heat versus $82/MWh for an 85%-efficient boiler. Energy only; pilot results will vary."],
+      "notes":"right",
+      "camera":{"eye":[10.32,2.8,6.28],"look":[11.65,1.5,0.1]},
+      "travel":{"seconds":2.55,"via":[[2.8,4.7,7.9],[7.9,3.66,6.68]]},
+      "light":{"at":[9.5,4.4,2.0],"color":"#E3FFD9","intensity":5.0},
+      "panels":[
+        {"id":"energy-heading","text":"STEADY-STATE HEAT BALANCE","style":"heading","color":"#E3EBDC","at":[9.95,3.11,0.25]},
+        {"id":"recovered-value","text":"225 kW","style":"title","color":"#ABCFC0","at":[8.63,1.86,0.51]},
+        {"id":"electric-value","text":"125 kW","style":"title","color":"#C5D2C8","at":[9.95,1.36,0.51]},
+        {"id":"thermal-value","text":"350 kW","style":"title","color":"#FFD39E","at":[11.27,2.48,0.51]},
+        {"id":"energy-plus","text":"+","style":"heading","at":[9.29,0.73,0.54],"color":"#D4DED8"},
+        {"id":"energy-equals","text":"=","style":"heading","at":[10.61,0.73,0.54],"color":"#D4DED8"},
+        {"id":"recovered-key","text":"RECOVERED","style":"label","at":[8.63,0.18,0.82],"color":"#B1DFCE"},
+        {"id":"electrical-key","text":"ELECTRIC","style":"label","at":[9.95,0.18,0.82],"color":"#D4DED8"},
+        {"id":"thermal-key","text":"DELIVERED","style":"label","at":[11.27,0.18,0.82],"color":"#FFD7AF"}
+      ]
     },
     {
-      "id": "check-output",
-      "eyebrow": "Handoff",
-      "title": "Check the far end",
-      "body": [
-        "The lamp shows where a person would see the alert. This walkthrough explains where the signal goes, not how fast it arrives. A timing chart would answer that question better."
-      ],
-      "components": ["receiver", "indicator"],
-      "camera": {"eye": [1.28, 1.29, 2.43], "look": [2.16, 0.44, 0.02]},
-      "travel": {"seconds": 1.55, "via": [[1.21, 1.98, 5.62], [1.45, 1.54, 3.79]]},
-      "offsets": {
-        "logic-board": [0.00, 0.60, 0.00],
-        "controller": [0.00, 0.60, 0.00],
-        "sensor-board": [0.00, 1.00, 0.00],
-        "sensor": [0.00, 1.00, 0.00]
-      }
+      "id":"first-site",
+      "eyebrow":"05 / Pilot design",
+      "title":"Start with a dairy.",
+      "body":["Dairies produce warm wastewater and need hot water to clean the next production run. The pilot measures both water loops and electricity use over 90 days.","The pass criterion: at least 2.6 units of heat per unit of electricity at the agreed temperature lift, without interrupting the wash schedule."],
+      "camera":{"eye":[16.35,3.18,-4.14],"look":[16.92,1.43,-10.24]},
+      "travel":{"seconds":2.7,"via":[[13.7,4.6,5.5],[16.4,4.75,1.05]]},
+      "light":{"at":[18.2,3.15,-8.05],"color":"#BCE4FE","intensity":6.3},
+      "panels":[
+        {"id":"effluent-key","text":"WARM EFFLUENT","style":"label","at":[16.94,1.96,-10.05],"face":"camera","color":"#AEE5D5"},
+        {"id":"water-key","text":"HOT WASH WATER","style":"label","at":[19.96,2.34,-10.05],"face":"camera","color":"#FFCE97"},
+        {"id":"t1-meter-key","text":"T1","style":"heading","at":[18.45,0.78,-9.652],"color":"#E8EBDB"},
+        {"id":"meter-key","text":"METER LOOPS\n+ POWER","style":"label","at":[18.45,2.19,-9.95],"face":"camera","align":"center","color":"#E8EBDB"}
+      ]
     },
     {
-      "id": "choose-medium",
-      "eyebrow": "Trade-off",
-      "title": "Use the medium that fits",
-      "body": [
-        "Use Canvas when people need to inspect how parts fit, see what changes between steps, or follow a process through a space.",
-        "Keep PowerPoint for text-heavy briefings, stories that only need a fixed sequence, or a deck others need to open and edit in familiar software. If one diagram answers the question, use it."
-      ],
-      "components": ["chassis", "bench"],
-      "camera": {"eye": [0.50, 2.24, 5.91], "look": [0.48, 0.55, 0.00]},
-      "travel": {"seconds": 1.70, "via": [[1.37, 1.78, 5.76], [0.88, 2.14, 6.40]]}
+      "id":"pilot-round",
+      "eyebrow":"06 / The pilot round",
+      "title":"Prove it on the plant floor.",
+      "body":["We’re seeking $2.4M to install and meter two dairy pilots, complete pressure-system certification, and validate installation costs with a regional integrator.","The decision at the end: whether the measured savings and retrofit cost justify a repeatable rollout."],
+      "camera":{"eye":[-1.35,2.37,5.7],"look":[-1.59,1.59,0]},
+      "travel":{"seconds":3.15,"via":[[11.0,5.5,3.3],[3.6,4.5,7.1]]},
+      "light":{"at":[-1.2,2.94,2.63],"color":"#FFCC94","intensity":6.8},
+      "panels":[
+        {"id":"badge","text":"VANE","style":"heading","color":"#E9E9D6","at":[-0.91,1.64,0.713]},
+        {"id":"model-key","text":"T1  /  HEAT RECOVERY","style":"caption","color":"#94C3B6","at":[-0.91,1.48,0.713]},
+        {"id":"pilot-label","text":"T1   /   PILOT PROGRAM","style":"label","color":"#F8BF88","at":[0.57,0.16,1.327]}
+      ]
     }
   ]
 }

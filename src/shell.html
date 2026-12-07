@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f0e9">
+  <meta name="theme-color" content="#10191c">
   <title>Dessendre Canvas</title>
   <style>
 {{{ CSS }}}
@@ -14,33 +14,56 @@
     <div class="cover-frame">
       <header class="cover-header">
         <span class="canvas-brand"><span class="canvas-mark" aria-hidden="true"></span>Dessendre Canvas</span>
-        <span class="canvas-label">Spatial presentation</span>
+        <span class="canvas-label cover-kicker">Spatial presentation</span>
       </header>
       <div class="cover-copy">
         <p class="canvas-label" id="canvas-cover-count"></p>
         <h1 id="canvas-cover-title"></h1>
         <p id="canvas-cover-subtitle"></p>
         <div id="gameControls" hidden>
-          <button id="enterBtn" type="button" class="canvas-button canvas-primary" aria-label="Start presentation">Start presentation <span aria-hidden="true">→</span></button>
+          <button id="enterBtn" type="button" class="canvas-button canvas-primary">Start presentation <span aria-hidden="true">↗</span></button>
         </div>
         <p id="bootError" class="canvas-error" role="alert" hidden></p>
         <noscript><p class="canvas-error">This presentation needs JavaScript and WebGL2.</p></noscript>
       </div>
       <div class="cover-figure" aria-hidden="true">
-        <svg viewBox="0 0 240 240" fill="none" focusable="false">
-          <path d="M24 24h36m-36 0v36m192-36h-36m36 0v36M24 216h36m-36 0v-36m192 36h-36m36 0v-36" stroke="currentColor"/>
-          <path d="M120 40v160M40 120h160" stroke="currentColor" opacity=".45" stroke-dasharray="2 5"/>
-          <circle cx="120" cy="120" r="70" stroke="currentColor" opacity=".45" stroke-dasharray="2 5"/>
-          <path d="m120 54 63 36v68l-63 37-63-37V90l63-36Z" fill="#242237" stroke="#cbc2fd" stroke-width="1.5"/>
-          <path d="m57 90 63 37 63-37m-63 37v68" stroke="#cbc2fd" stroke-width="1.5"/>
-          <path d="m120 82 38 22v41l-38 22-38-22v-41l38-22Z" stroke="#a796fb" stroke-dasharray="3 4"/>
-          <circle cx="120" cy="127" r="4" fill="#e0d8ff"/>
+        <span class="cover-index canvas-label">FIG. 01 / Perspective</span>
+        <svg viewBox="0 0 420 360" fill="none" focusable="false">
+          <defs>
+            <linearGradient id="canvas-orbit-fill" x1="105" y1="86" x2="329" y2="269" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#c1aa82" stop-opacity=".48"/>
+              <stop offset=".52" stop-color="#696858" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#142124" stop-opacity=".72"/>
+            </linearGradient>
+          </defs>
+          <path d="M42 74V42h32m272 0h32v32m0 212v32h-32m-272 0H42v-32M210 28v20m0 264v20M28 180h20m324 0h20" stroke="currentColor" opacity=".42"/>
+          <circle cx="210" cy="180" r="136" stroke="currentColor" opacity=".23" stroke-dasharray="2 6"/>
+          <circle cx="210" cy="180" r="114" stroke="currentColor" opacity=".32"/>
+          <path d="M70 180h280M210 40v280m-99-41 198-198" stroke="currentColor" opacity=".24" stroke-dasharray="3 5"/>
+          <path d="M143 98c37-17 109 8 158 55s59 99 23 116c-37 16-108-8-158-55S107 114 143 98Z" fill="url(#canvas-orbit-fill)" stroke="currentColor" stroke-opacity=".7"/>
+          <path d="M125 114c37-17 109 8 158 55s59 99 23 116c-37 16-108-8-158-55S89 130 125 114Z" fill="url(#canvas-orbit-fill)" stroke="currentColor"/>
+          <path d="M125 114l18-16m163 187 18-16m-225-123 18-16m204 116 18-16" stroke="currentColor" opacity=".64"/>
+          <path d="M152 144c25-11 72 5 104 36s39 65 15 76c-24 11-71-5-104-36s-39-65-15-76Z" stroke="currentColor" opacity=".8"/>
+          <path d="M178 161c14-6 41 3 60 21s23 38 9 44c-14 6-41-3-60-21s-23-38-9-44Z" fill="#152024" stroke="currentColor"/>
+          <circle cx="212" cy="194" r="5" fill="#ffd5a7"/>
+          <path d="m212 194 85-110h43m-126 110-70 69H73m227-90h56" stroke="#f6b883" opacity=".9"/>
+          <circle cx="297" cy="84" r="3" fill="#ffd5a7"/>
+          <circle cx="144" cy="263" r="3" fill="#ffd5a7"/>
+          <path d="M80 271h36m204-179h20m0 8h-12M326 180h30m0 8h-12" stroke="currentColor" opacity=".52"/>
         </svg>
+        <span class="cover-axes canvas-label">X / Y / Z</span>
       </div>
     </div>
   </main>
 
   <div id="canvas-presentation" role="main" aria-labelledby="canvas-deck-title" inert>
+    <div class="canvas-stage">
+      <canvas id="canvas" role="img" aria-label="3D exhibit" aria-describedby="canvas-scene canvas-stage-hint">This device cannot display the 3D exhibit.</canvas>
+      <div id="canvas-edit-box" hidden>
+        <button id="canvas-edit-move" type="button" aria-label="Move selection with arrow keys" title="Drag to move" tabindex="0">✥</button>
+        <button id="canvas-edit-resize" type="button" aria-label="Resize selection with arrow keys" title="Drag to resize proportionally" tabindex="0">↘</button>
+      </div>
+    </div>
     <header class="canvas-header">
       <span class="canvas-brand"><span class="canvas-mark" aria-hidden="true"></span>Dessendre Canvas</span>
       <span id="canvas-deck-title"></span>
@@ -50,39 +73,44 @@
       </button>
     </header>
 
-    <div class="canvas-workspace">
-      <figure class="canvas-stage" aria-label="3D exhibit">
-        <div class="canvas-viewport">
-          <canvas id="canvas" role="img" aria-label="3D exhibit" aria-describedby="canvas-stage-hint">This device cannot display the 3D exhibit.</canvas>
-        </div>
-        <figcaption id="canvas-stage-hint">3D exhibit</figcaption>
-      </figure>
+    <div class="canvas-copy canvas-copy-in" id="canvas-copy">
       <section class="canvas-notes" aria-labelledby="canvas-slide-title">
         <p class="canvas-label" id="canvas-slide-eyebrow"></p>
         <h1 id="canvas-slide-title" tabindex="-1"></h1>
         <div id="canvas-slide-body"></div>
-        <section id="canvas-inspector" aria-labelledby="canvas-inspector-title" hidden>
-          <h2 id="canvas-inspector-title" class="canvas-label">Exhibit components</h2>
-          <ul id="canvas-component-list"></ul>
-          <div id="canvas-component-detail" role="status" aria-atomic="true"></div>
-        </section>
+        <ul id="canvas-slide-links" aria-label="Related links" hidden></ul>
+      </section>
+      <section id="canvas-inspector" aria-labelledby="canvas-inspector-title" hidden>
+        <h2 id="canvas-inspector-title" class="canvas-label">Exhibit components</h2>
+        <ul id="canvas-component-list"></ul>
+        <div id="canvas-component-detail" role="status" aria-atomic="true"></div>
       </section>
     </div>
 
     <nav class="canvas-rail" aria-label="Slide navigation">
-      <button id="canvas-prev" type="button" class="canvas-button" aria-label="Previous slide" aria-keyshortcuts="ArrowLeft" aria-disabled="true">
-        <span aria-hidden="true">←</span> Previous
-      </button>
-      <div class="canvas-progress">
-        <p><span class="canvas-label">Slide</span> <span id="canvas-slide-number"></span></p>
-        <div class="canvas-progress-track" aria-hidden="true"><div id="canvas-progress-fill"></div></div>
+      <div class="canvas-exhibit-controls" role="group" aria-label="Exhibit">
+        <p id="canvas-stage-hint">3D exhibit</p>
+        <button id="canvas-replay" type="button" class="canvas-button" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4v5h5M3 9a7 7 0 1 1 1.6 5.4"/></svg>
+          Replay
+        </button>
       </div>
-      <button id="canvas-next" type="button" class="canvas-button canvas-primary" aria-label="Next slide" aria-keyshortcuts="ArrowRight Space" aria-disabled="true">
-        Next <span aria-hidden="true">→</span>
-      </button>
+      <div class="canvas-stepper">
+        <button id="canvas-prev" type="button" class="canvas-button" aria-label="Previous slide" aria-keyshortcuts="ArrowLeft" aria-disabled="true">
+          <span aria-hidden="true">←</span> Previous
+        </button>
+        <div class="canvas-progress">
+          <p><span class="canvas-label">Slide</span> <span id="canvas-slide-number"></span></p>
+          <div class="canvas-progress-track" aria-hidden="true"><div id="canvas-progress-fill"></div></div>
+        </div>
+        <button id="canvas-next" type="button" class="canvas-button" aria-label="Next slide" aria-keyshortcuts="ArrowRight Space" aria-disabled="true">
+          Next <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p id="canvas-fullscreen-status" class="canvas-error" role="status"></p>
     </nav>
     <p id="canvas-slide-announcement" class="canvas-sr" role="status" aria-atomic="true"></p>
-    <p id="canvas-fullscreen-status" class="canvas-error" role="status"></p>
+    <p id="canvas-scene" class="canvas-sr"></p>
   </div>
 
   <div id="hud" hidden></div>

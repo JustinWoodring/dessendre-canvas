@@ -20,7 +20,7 @@ engine="$staging/dessendre"
 mkdir -p "$world/src" "$world/assets" "$engine"
 
 python3 tools/compile_deck.py "$deck" "$world"
-cp src/{world.cpp,presentation.h,shell.html} "$world/src/"
+cp src/{world.cpp,model.h,presentation.h,shell.html} "$world/src/"
 cp -R ui "$world/ui"
 
 checkout=${DESSENDRE:-$root/../dessendre}
@@ -35,8 +35,6 @@ if [[ -z ${DESSENDRE:-} ]] && ! git -C "$checkout" cat-file -e "$revision^{commi
     fi
 fi
 git -C "$checkout" archive "$revision" src include tools ui LICENSE | tar -xf - -C "$engine"
-git init -q "$engine"
-git -C "$engine" apply "$root/engine/camera.patch"
 "$engine/tools/build.sh" "$world"
 {
     printf '\n<!-- Dessendre dependency license\n'
@@ -44,5 +42,5 @@ git -C "$engine" apply "$root/engine/camera.patch"
     printf '%s\n' '-->'
 } >> "$world/.build/web/index.html"
 
-cp "$world/canvas.json" "$world/.build/web/"
+cp "$world"/{canvas.json,source.zip} "$world/.build/web/"
 python3 tools/package_deck.py "$world/.build/web" "$output"

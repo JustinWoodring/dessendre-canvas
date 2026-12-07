@@ -8,10 +8,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 FILES = ("canvas.json", "index.html", "index.js", "index.wasm", "index.data")
+SOURCE = "source.zip"
 
 
 def package(source, output):
-    for name in FILES:
+    for name in (*FILES, SOURCE):
         if not (source / name).is_file() or (source / name).stat().st_size == 0:
             raise ValueError(f"missing compiled file: {name}")
     output.mkdir(parents=True, exist_ok=True)
@@ -22,6 +23,7 @@ def package(source, output):
         with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
             for name in FILES:
                 bundle.write(source / name, name)
+            bundle.write(source / SOURCE, SOURCE)
         for name in FILES:
             shutil.copy2(source / name, site / name)
         archive.replace(output / "deck.zip")
