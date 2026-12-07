@@ -1,6 +1,6 @@
 {
   "title": "Beyond the Frame",
-  "subtitle": "The web gave us pages. Dessendre gives us places. Canvas turns those places into presentations.",
+  "subtitle": "From a browser window to a room you can walk through.",
   "notes": "left",
   "parts": [
     {"id":"front-apron","shape":"box","at":[0,0.024,1.45],"size":[7.36,0.048,3.4],"color":"#303943"},
@@ -90,15 +90,15 @@
   ],
   "slides": [
     {
-      "id":"flat-web", "eyebrow":"01 / The problem", "title":"The web never left the page.",
-      "body":["The ’90s gave us an extraordinary thing: a web of linked documents. Three decades later, even the most polished sites still ask us to scroll a page.","Now an AI can fetch the facts. Why should anyone make the visit?"],
+      "id":"flat-web", "eyebrow":"01 / The web, flattened", "title":"You never have to visit.",
+      "body":["In 1998, three blue links could take you across the world. Today, an AI can bring the answer to you.","If the facts can travel without the place, what would make you come anyway?"],
       "camera":{"eye":[-11.70,2.45,6.92],"look":[-12.68,2.13,0.13]},
       "light":{"at":[-10.20,4.26,2.35],"color":"#96C9FC","intensity":6.25},
       "panels":[{"id":"period-web","image":"assets/walkthrough/period-web.png","alt":"Illustration of a 1998 browser: a personal homepage presents About, Projects, and Writing as a list of links.","at":[-11.20,2.15,0.183],"size":[5.32,3.325]}]
     },
     {
-      "id":"threshold", "eyebrow":"02 / The shift", "title":"Build a place worth visiting.",
-      "body":["I wanted a portfolio to do something a summary couldn’t: make you feel like you’d arrived somewhere.","So I built Dessendre, a C++26 engine for walkable worlds in the browser."],
+      "id":"threshold", "eyebrow":"02 / The threshold", "title":"There’s a light on inside.",
+      "body":["You can see the desk from here. Take the next step and see how the room opens around you."],
       "camera":{"eye":[0,1.56,5.86],"look":[-1.79,1.60,0]},
       "travel":{"seconds":2.6,"via":[[-9.3,2.41,7.6],[-3.4,2.02,7.66]]},
       "light":{"at":[1.43,2.66,1.62],"color":"#FFD1A1","intensity":7.4},
@@ -112,7 +112,7 @@
     },
     {
       "id":"walk-in", "eyebrow":"03 / What space adds", "title":"A doorway does what a link can’t.",
-      "body":["A link takes you somewhere else. A doorway shows how two places connect. Walk through it and the room still makes sense behind you.","Dessendre brings the tools of a game engine to a website: first-person controls, collision, rendering, and light."],
+      "body":["A link replaces the page. A doorway lets you feel how two places fit together. That’s why I built Dessendre: a browser engine for places you can walk through."],
       "camera":{"eye":[0.01,1.61,-1.49],"look":[-1.16,1.52,-5.71]},
       "travel":{"seconds":2.18,"via":[[0,1.57,2.5],[0.01,1.61,0.38]]},
       "light":{"at":[0.97,2.55,-3.17],"color":"#FAAA75","intensity":5.9},
@@ -125,7 +125,7 @@
     },
     {
       "id":"take-a-seat", "eyebrow":"04 / A portfolio with rooms", "title":"Give the work a place.",
-      "body":["Writing belongs on a shelf. Research can be an exhibit. A systems article can become an experiment at a workbench.","What you see along the way is part of what the site tells you."],
+      "body":["A page lists the work. In a room, you can find a book on a shelf, stop at an exhibit, or see what’s being tested at the workbench."],
       "camera":{"eye":[0.28,1.38,-2.93],"look":[-0.39,1.34,-5.76]},
       "travel":{"seconds":1.45,"via":[[0.1,1.59,-2.00],[0.26,1.39,-2.79]]},
       "light":{"at":[-0.24,2.08,-4.83],"color":"#A3DCCE","intensity":4.7},
@@ -137,7 +137,7 @@
     },
     {
       "id":"through-the-screen", "eyebrow":"05 / The Atelier", "title":"The portfolio became a world.",
-      "body":["The Atelier is the portfolio that drove Dessendre. Its library, salon, and workshop each give the work a different setting. Visitors choose where to go and what to look at."],
+      "body":["The Atelier is the portfolio that started Dessendre. Its library, salon, and workshop give the work different settings, and visitors choose what to see next."],
       "links":[{"label":"Visit the Atelier","url":"https://justinwoodring.com/"}],
       "camera":{"eye":[0.28,1.98,-8.10],"look":[-1.12,2.37,-13.00]},
       "travel":{"seconds":2.19,"via":[[0.28,1.31,-5.28],[0.28,1.70,-6.26]]},
@@ -152,8 +152,8 @@
       ]
     },
     {
-      "id":"kinetic-study", "eyebrow":"06 / The next logical step", "title":"Slides were stuck, too.",
-      "body":["A slide deck inherits the same flat frame. Cut to the next slide and the room, the object, and the viewpoint all disappear.","Once Dessendre could make a website a place, the next step was to make a presentation a guided visit. That’s Dessendre Canvas."],
+      "id":"kinetic-study", "eyebrow":"06 / From world to presentation", "title":"What if the next slide were over there?",
+      "body":["In a slide deck, the next frame usually replaces the last. Here you could follow a path across the same room. Dessendre gives you a world to explore; Canvas lets you lead someone through it."],
       "camera":{"eye":[2.98,2.68,-8.55],"look":[2.08,1.98,-13.70]},
       "travel":{"seconds":1.9,"via":[[1.01,2.30,-8.17],[2.15,2.63,-8.63]]},
       "light":{"at":[4.94,3.48,-11.55],"color":"#8FE0D9","intensity":8.4},
@@ -167,7 +167,7 @@
     },
     {
       "id":"map-and-figures", "eyebrow":"07 / Dessendre Canvas", "title":"Change the view. Keep the world.",
-      "body":["A Canvas slide is a stop in one shared scene. Move the camera, change the light, or let an object move. The audience keeps its bearings. Here, the plan and the rooms stay together."],
+      "body":["Find the library on the plan, then look at its photograph. Each Canvas stop can shift the view without leaving the scene, so the detail stays connected to the whole."],
       "notes":"bottom",
       "camera":{"eye":[-7.12,3.25,-6.94],"look":[-7.12,2.13,-14.61]},
       "travel":{"seconds":2.35,"via":[[0.34,3.27,-8.30],[-4.63,3.42,-7.97]]},
@@ -188,7 +188,8 @@
     },
     {
       "id":"compose-in-place", "eyebrow":"08 / Author in the scene", "title":"Show what changed.",
-      "body":["The camera stayed put. The library photo moved and grew. In Canvas Library, drag or resize a part or panel in the scene, then save the new composition."],
+      "body":["The plan stayed put while the library photo moved and grew. In the private Canvas Library workspace, you can drag or resize an object in the scene, then save the change."],
+      "links":[{"label":"Explore Canvas Library","url":"https://canvas.dessendre.app/"}],
       "notes":"bottom",
       "camera":{"eye":[-7.12,3.25,-6.94],"look":[-7.12,2.13,-14.61]},
       "travel":{"seconds":1.36,"via":[]},
@@ -232,7 +233,7 @@
     },
     {
       "id":"possibilities", "eyebrow":"11 / The possibilities", "title":"Start with what a still can’t show.",
-      "body":["Use Dessendre when visitors should choose their route. Use Canvas when you want to guide them through a sequence. Start with the moment the audience needs to see change.","Here are three ways to do that."],
+      "body":["A still can show where the stars ended up, where the rain fell, or what the valve looks like. The next three exhibits show how each got there."],
       "camera":{"eye":[11.50,16.50,10.10],"look":[-4.3,1.00,-6.7]},
       "travel":{"seconds":2.95,"via":[[12.88,6.27,-6.87],[15.84,13.66,2.20]]},
       "light":{"at":[1.26,4.14,-0.36],"color":"#FFD2A3","intensity":7.5},
@@ -248,7 +249,7 @@
     },
     {
       "id":"github-stars", "eyebrow":"12 / Exhibit one · Data", "title":"When did growth speed up?",
-      "body":["Each bar shows a sample repository’s total GitHub stars at month end. Watch the gaps between bars: February adds 50; July adds 310 and takes the total to 1,000.","The chart holds at the end so you can compare the early and late months."],
+      "body":["Each bar is a sample repository’s GitHub stars at month end. Watch the gaps: February adds 50; July adds 310 and reaches 1,000. The chart holds so you can compare."],
       "notes":"left", "demo":{"part":"stars-model","still":5},
       "camera":{"eye":[12.18,2.81,-22.47],"look":[12.18,2.46,-29.69]},
       "travel":{"seconds":3.10,"via":[[13.65,12.30,-0.90],[13.15,6.10,-16.60]]},
@@ -274,7 +275,7 @@
     },
     {
       "id":"water-cycle", "eyebrow":"13 / Exhibit two · Process", "title":"Follow a drop around the cycle.",
-      "body":["The sun warms the lake. Amber dots trace evaporation; water vapor itself is invisible.","As moist air cools, vapor condenses into cloud droplets. When droplets grow large enough, rain falls over the ridge.","Follow the mint channel: runoff returns to the lake and the cycle begins again."],
+      "body":["Follow the amber dots up from the warming lake. They trace evaporation; water vapor itself is invisible. As moist air cools, droplets form clouds and fall as rain. Follow the mint channel back to the lake."],
       "notes":"left", "demo":{"part":"water-model","still":4},
       "camera":{"eye":[-3.80,3.68,-22.50],"look":[-3.80,2.57,-29.56]},
       "travel":{"seconds":2.38,"via":[[8.6,4.36,-20.55],[0.15,4.55,-20.63]]},
@@ -291,7 +292,7 @@
     },
     {
       "id":"patent-concept", "eyebrow":"14 / Exhibit three · Assembly", "title":"A quarter turn changes everything.",
-      "body":["The blue housing forms the passage. The gold disc turns on a shaft. The lavender retainer holds the seat.","Face-on, the disc blocks flow. A 90-degree turn opens a path on both sides. Watch it assemble, open, and come apart."],
+      "body":["Watch the gold disc turn inside the blue housing. Face-on, it blocks the passage; a quarter turn opens a path on both sides. As the valve comes apart, look for the lavender retainer that holds the seat."],
       "notes":"left", "demo":{"part":"valve-model"},
       "camera":{"eye":[-17.90,3.21,-21.00],"look":[-20.14,2.56,-29.10]},
       "travel":{"seconds":2.36,"via":[[-8.10,4.58,-19.84],[-13.85,4.85,-19.82]]},
@@ -306,8 +307,8 @@
       ]
     },
     {
-      "id":"make-your-own", "eyebrow":"Dessendre Canvas / Start here", "title":"Ready to make your own?",
-      "body":["Start with the example deck. Pick one moment worth seeing in space, give it a scene, and set the stops. Build it and share a link."],
+      "id":"make-your-own", "eyebrow":"Dessendre Canvas / Start here", "title":"Make your first stop.",
+      "body":["Open the example deck on GitHub. Pick one change your audience needs to see, give it two stops in the same scene, then build the deck and share a link."],
       "links":[{"label":"Get Dessendre Canvas on GitHub","url":"https://github.com/JustinWoodring/dessendre-canvas"}],
       "camera":{"eye":[0.08,1.75,5.0],"look":[-1.50,1.68,0]},
       "travel":{"seconds":3.2,"via":[[-17.5,9.4,-11.7],[-5.3,7.3,8.0]]},

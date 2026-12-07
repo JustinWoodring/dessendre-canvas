@@ -46,6 +46,8 @@ SYSTEM_FONTS = (
      "/System/Library/Fonts/Supplemental/Arial Bold.ttf", None),
     ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", None,
      "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None),
+    ("/usr/share/fonts/TTF/DejaVuSans.ttf", None,
+     "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf", None),
     ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", None,
      "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None),
     ("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", None,

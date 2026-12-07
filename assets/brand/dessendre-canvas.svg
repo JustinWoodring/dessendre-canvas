@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title description">
+  <title id="title">Dessendre Canvas</title>
+  <desc id="description">Three layered slides, with a lit arched doorway above three descending steps on the front slide.</desc>
+  <rect x="4" y="4" width="152" height="152" rx="32" fill="#172a2b"/>
+  <rect x="48" y="25" width="88" height="84" rx="8" fill="#354238" stroke="#bc8c53" stroke-width="4"/>
+  <rect x="36" y="37" width="88" height="84" rx="8" fill="#293b36" stroke="#d6a363" stroke-width="4"/>
+  <rect x="24" y="49" width="88" height="84" rx="8" fill="#172a2b" stroke="#f0c27d" stroke-width="4"/>
+  <path d="M43 103V83a21 21 0 0 1 42 0v9M43 103h14v6h10v6h10v6h10" fill="none" stroke="#f4e6ca" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 75c.7 6.7 3.3 9.3 10 10-6.7.7-9.3 3.3-10 10-.7-6.7-3.3-9.3-10-10 6.7-.7 9.3-3.3 10-10Z" fill="#f6b75f"/>
+</svg>

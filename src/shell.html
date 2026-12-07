@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10191c">
   <title>Dessendre Canvas</title>
+  <link rel="icon" type="image/svg+xml" href="{{{ CANVAS_LOGO }}}">
   <style>
+    :root { --canvas-mark-image: url("{{{ CANVAS_LOGO }}}"); }
 {{{ CSS }}}
   </style>
 </head>
@@ -27,31 +29,19 @@
         <noscript><p class="canvas-error">This presentation needs JavaScript and WebGL2.</p></noscript>
       </div>
       <div class="cover-figure" aria-hidden="true">
-        <span class="cover-index canvas-label">FIG. 01 / Perspective</span>
-        <svg viewBox="0 0 420 360" fill="none" focusable="false">
-          <defs>
-            <linearGradient id="canvas-orbit-fill" x1="105" y1="86" x2="329" y2="269" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#c1aa82" stop-opacity=".48"/>
-              <stop offset=".52" stop-color="#696858" stop-opacity=".15"/>
-              <stop offset="1" stop-color="#142124" stop-opacity=".72"/>
-            </linearGradient>
-          </defs>
-          <path d="M42 74V42h32m272 0h32v32m0 212v32h-32m-272 0H42v-32M210 28v20m0 264v20M28 180h20m324 0h20" stroke="currentColor" opacity=".42"/>
-          <circle cx="210" cy="180" r="136" stroke="currentColor" opacity=".23" stroke-dasharray="2 6"/>
-          <circle cx="210" cy="180" r="114" stroke="currentColor" opacity=".32"/>
-          <path d="M70 180h280M210 40v280m-99-41 198-198" stroke="currentColor" opacity=".24" stroke-dasharray="3 5"/>
-          <path d="M143 98c37-17 109 8 158 55s59 99 23 116c-37 16-108-8-158-55S107 114 143 98Z" fill="url(#canvas-orbit-fill)" stroke="currentColor" stroke-opacity=".7"/>
-          <path d="M125 114c37-17 109 8 158 55s59 99 23 116c-37 16-108-8-158-55S89 130 125 114Z" fill="url(#canvas-orbit-fill)" stroke="currentColor"/>
-          <path d="M125 114l18-16m163 187 18-16m-225-123 18-16m204 116 18-16" stroke="currentColor" opacity=".64"/>
-          <path d="M152 144c25-11 72 5 104 36s39 65 15 76c-24 11-71-5-104-36s-39-65-15-76Z" stroke="currentColor" opacity=".8"/>
-          <path d="M178 161c14-6 41 3 60 21s23 38 9 44c-14 6-41-3-60-21s-23-38-9-44Z" fill="#152024" stroke="currentColor"/>
-          <circle cx="212" cy="194" r="5" fill="#ffd5a7"/>
-          <path d="m212 194 85-110h43m-126 110-70 69H73m227-90h56" stroke="#f6b883" opacity=".9"/>
-          <circle cx="297" cy="84" r="3" fill="#ffd5a7"/>
-          <circle cx="144" cy="263" r="3" fill="#ffd5a7"/>
-          <path d="M80 271h36m204-179h20m0 8h-12M326 180h30m0 8h-12" stroke="currentColor" opacity=".52"/>
-        </svg>
-        <span class="cover-axes canvas-label">X / Y / Z</span>
+        <span class="cover-index canvas-label">FIG. 01 / Canvas</span>
+        <div class="cover-plate">
+          <svg viewBox="0 0 420 360" fill="none" stroke="currentColor" focusable="false">
+            <path d="M52 91V56h35m246 0h35v35m0 178v35h-35m-246 0H52v-35" opacity=".65"/>
+            <rect x="72" y="76" width="276" height="208" rx="12" stroke-dasharray="3 6" opacity=".36"/>
+            <path d="M210 36v40m0 208v40M32 180h40m276 0h40M93 230v30h52m130-160h52v30" opacity=".48"/>
+            <path d="M93 260 145 208m182-108-52 52" opacity=".36"/>
+            <circle cx="93" cy="260" r="2.5" fill="currentColor" stroke="none"/>
+            <circle cx="327" cy="100" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="canvas-mark cover-mark"></span>
+        </div>
+        <span class="cover-caption canvas-label">Stage / Slides</span>
       </div>
     </div>
   </main>
